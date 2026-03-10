@@ -79,7 +79,7 @@ def update_category(category_id: int, category: schemas.CategoryCreate, db: Sess
 # =========================
 # 削除
 # =========================
-@router.delete("/{category_id}", response_model=schemas.Category)
+@router.delete("/{category_id}")
 def delete_category(category_id: int, db: Session = Depends(get_db)):
 
     category = db.query(models.Category).filter(

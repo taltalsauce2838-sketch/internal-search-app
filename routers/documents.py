@@ -77,7 +77,7 @@ def update_document(document_id: int, document: schemas.DocumentCreate, db: Sess
 # =========================
 # 削除
 # =========================
-@router.delete("/{document_id}", response_model=dict)
+@router.delete("/{document_id}")
 def delete_document(document_id: int, db: Session = Depends(get_db)):
 
     doc = db.query(models.Document).filter(
